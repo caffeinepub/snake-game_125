@@ -1,0 +1,134 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/JetBrainsMono.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Neon Arcade Dark Theme */
+    --background: 0.085 0.018 265;
+    --foreground: 0.95 0.022 264;
+
+    --card: 0.13 0.03 264;
+    --card-foreground: 0.95 0.022 264;
+
+    --popover: 0.15 0.035 264;
+    --popover-foreground: 0.95 0.022 264;
+
+    /* Primary: Neon Green #39FF88 */
+    --primary: 0.88 0.22 152;
+    --primary-foreground: 0.085 0.018 265;
+
+    /* Secondary: Electric Cyan #24D8FF */
+    --secondary: 0.83 0.18 205;
+    --secondary-foreground: 0.085 0.018 265;
+
+    --muted: 0.16 0.03 264;
+    --muted-foreground: 0.67 0.04 256;
+
+    /* Accent: Hot Magenta #FF4BD8 */
+    --accent: 0.66 0.28 320;
+    --accent-foreground: 0.95 0.022 264;
+
+    /* Destructive: Orange-Red */
+    --destructive: 0.65 0.24 24;
+    --destructive-foreground: 0.95 0.022 264;
+
+    --border: 0.22 0.028 264;
+    --input: 0.19 0.025 264;
+    --ring: 0.88 0.22 152;
+
+    /* Chart colors: neon palette */
+    --chart-1: 0.88 0.22 152;
+    --chart-2: 0.83 0.18 205;
+    --chart-3: 0.66 0.28 320;
+    --chart-4: 0.74 0.19 58;
+    --chart-5: 0.93 0.17 90;
+
+    --sidebar: 0.11 0.025 264;
+    --sidebar-foreground: 0.95 0.022 264;
+    --sidebar-primary: 0.88 0.22 152;
+    --sidebar-primary-foreground: 0.085 0.018 265;
+    --sidebar-accent: 0.16 0.03 264;
+    --sidebar-accent-foreground: 0.95 0.022 264;
+    --sidebar-border: 0.22 0.028 264;
+    --sidebar-ring: 0.88 0.22 152;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Bricolage Grotesque", "General Sans", sans-serif;
+  }
+}
+
+@layer components {
+  .neon-text {
+    color: oklch(var(--primary));
+    text-shadow: 0 0 10px oklch(var(--primary) / 0.8), 0 0 30px
+      oklch(var(--primary) / 0.4), 0 0 60px oklch(var(--primary) / 0.2);
+  }
+
+  .neon-cyan {
+    color: oklch(var(--secondary));
+    text-shadow: 0 0 10px oklch(var(--secondary) / 0.8), 0 0 30px
+      oklch(var(--secondary) / 0.4);
+  }
+
+  .neon-magenta {
+    color: oklch(var(--accent));
+    text-shadow: 0 0 10px oklch(var(--accent) / 0.8), 0 0 30px
+      oklch(var(--accent) / 0.4);
+  }
+
+  .game-card-border {
+    border: 1px solid oklch(var(--secondary) / 0.4);
+    box-shadow: 0 0 12px oklch(var(--secondary) / 0.15), inset 0 0 12px
+      oklch(var(--secondary) / 0.04);
+  }
+
+  .dpad-btn {
+    @apply w-11 h-11 rounded-lg flex items-center justify-center text-lg font-bold
+           transition-all active:scale-95 select-none cursor-pointer;
+    background: oklch(var(--card));
+    border: 1px solid oklch(var(--border));
+    color: oklch(var(--secondary));
+    box-shadow: 0 0 8px oklch(var(--secondary) / 0.2);
+  }
+
+  .dpad-btn:hover {
+    background: oklch(var(--muted));
+    border-color: oklch(var(--secondary) / 0.6);
+    box-shadow: 0 0 14px oklch(var(--secondary) / 0.4);
+  }
+
+  .hud-value {
+    font-family: "JetBrains Mono", monospace;
+    color: oklch(var(--primary));
+    text-shadow: 0 0 8px oklch(var(--primary) / 0.6);
+  }
+}
